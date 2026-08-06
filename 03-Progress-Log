@@ -1,0 +1,192 @@
+# NiMO — Progress Log
+
+This document records the chronological development of NiMO.
+
+It exists so that development can be paused and resumed without losing context and so that new contributors can quickly understand what has already been completed.
+
+---
+
+# PL-000 — Project Foundation
+
+**Status:** Completed
+**Date:** August 2026
+**Phase:** Foundation
+
+## Completed
+
+* Original TOKi concept reevaluated.
+* Project rebranded as **NiMO**.
+* Core business concept reformulated around verified human participation.
+* Requester and Worker marketplace roles established.
+* Mission concept established as the fundamental work unit.
+* Partial mission fulfillment accepted.
+* Pay-for-verified-work principle established.
+* Initial mission pricing philosophy established.
+* Worker eligibility and prioritization principles established.
+* Reciprocal reputation concept established.
+* Progressive verification strategy established.
+* Dispute-resolution principles established.
+* Proprietary token removed from the product model.
+* Fiat and cryptocurrency payment direction established.
+* Internal balance abstraction established conceptually.
+* Mission Engine identified as the architectural core.
+* Modular architecture adopted.
+* Traceability requirement established.
+* MVP philosophy established.
+* GitHub selected as the authoritative project repository.
+* Notion selected for the Founder Dashboard.
+* Incremental, documentation-driven development process established.
+
+---
+
+# PL-001 — Repository Initialization
+
+**Status:** Completed
+**Date:** August 2026
+**Phase:** Foundation
+
+## Completed
+
+* NiMO GitHub repository created.
+* Initial repository description defined.
+* Initial `README.md` created.
+* Documentation structure defined.
+* Decision Log introduced.
+* Progress Log introduced.
+* Knowledge Base planned.
+* Architecture documentation structure planned.
+* Product documentation structure planned.
+
+---
+
+# PL-002 — Vision Book v1.0
+
+**Status:** Completed
+**Date:** August 2026
+**Phase:** Product Definition
+
+## Completed
+
+NiMO Vision Book v1.0 was written, reviewed and approved.
+
+The document establishes:
+
+* product definition;
+* problem statement;
+* vision;
+* mission;
+* fundamental marketplace model;
+* Requester role;
+* Worker role;
+* Mission concept;
+* pricing philosophy;
+* trust philosophy;
+* verification philosophy;
+* reputation principles;
+* dispute principles;
+* payment direction;
+* Mission Engine concept;
+* MVP philosophy;
+* initial scope;
+* long-term direction;
+* known assumptions;
+* open strategic questions;
+* architecture principles;
+* development principles;
+* NiMO North Star.
+
+## Result
+
+The Vision Book becomes NiMO's primary strategic reference.
+
+---
+
+# Current Project Status
+
+**Project:** NiMO
+
+**Phase:** Architecture
+
+**Foundation:** Complete
+
+**Product Vision:** Approved
+
+**Current Objective:** Mission Engine Specification
+
+**Current Module:** Mission Engine
+
+**Module Status:** Not Started
+
+---
+
+# Completed Milestones
+
+* [x] Project reformulation
+* [x] NiMO rebrand
+* [x] Repository creation
+* [x] README
+* [x] Development methodology
+* [x] Documentation governance
+* [x] Decision Log initialization
+* [x] Progress Log initialization
+* [x] Vision Book v1.0
+
+---
+
+# Active Milestone
+
+## Mission Engine v1.0
+
+**Status:** Next
+
+The Mission Engine will define the lifecycle and business rules governing work inside NiMO.
+
+Its specification must establish:
+
+* Mission entity;
+* participation slots;
+* mission creation;
+* mission configuration;
+* mission validation;
+* funding requirements;
+* mission activation;
+* mission states;
+* slot states;
+* acceptance;
+* expiration;
+* completion;
+* verification handoff;
+* payment handoff;
+* cancellation;
+* mission closure;
+* exceptional states;
+* required events.
+
+---
+
+# Explicitly Not Yet Decided
+
+The following items remain intentionally open:
+
+* programming language;
+* backend framework;
+* database;
+* cloud provider;
+* event architecture;
+* payment providers;
+* identity provider;
+* initial launch country;
+* first supported social network;
+* exact NiMO fee;
+* withdrawal minimum;
+* cryptocurrency selection;
+* exact MVP verification mechanism;
+* final pricing algorithm.
+
+These items should not be treated as project decisions until formally evaluated and recorded.
+
+---
+
+# Next Step
+
+**Design and approve the Mission Engine v1.0 specification.**

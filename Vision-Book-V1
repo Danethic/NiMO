@@ -1,0 +1,664 @@
+NiMO — Vision Book
+
+Document: Vision Book
+Version: 1.0-draft
+Status: Draft for approval
+Project: NiMO
+Last updated: August 2026
+
+---
+
+1. What is NiMO?
+
+NiMO is a marketplace for verified human attention.
+
+The platform connects people and organizations seeking genuine human participation with verified users willing to dedicate their time and attention to completing digital micro-missions in exchange for compensation.
+
+A requester does not purchase artificial metrics or guaranteed social-media outcomes.
+
+Instead, they create a mission requesting the participation of a defined number of real people.
+
+For example:
+
+«“I want 50 real people to view my content.”»
+
+NiMO distributes the mission among eligible users, allows each individual to independently decide whether to participate, verifies completion where possible, and compensates workers for successfully completed missions.
+
+The requester pays only for verified work received.
+
+---
+
+2. Why NiMO Exists
+
+The internet is experiencing a fundamental transformation.
+
+Automation, bots, generative AI and increasingly autonomous digital agents make it progressively harder to determine whether an online interaction represents genuine human participation.
+
+At the same time, creators, entrepreneurs, businesses, researchers and organizations continue to need something technology cannot manufacture:
+
+the voluntary attention of real people.
+
+NiMO exists to create infrastructure through which that attention can be requested, delivered, verified and compensated.
+
+---
+
+3. Vision
+
+NiMO's long-term vision is to become a trusted global marketplace for human digital participation.
+
+A platform where anyone can request the attention or participation of real people and where verified individuals can transform small amounts of their time and attention into economic value.
+
+NiMO should ultimately make requesting human participation as straightforward as requesting transportation, delivery or freelance work through modern digital marketplaces.
+
+---
+
+4. Mission
+
+Build a simple, secure and scalable marketplace connecting demand for authentic human participation with people willing to provide it fairly and voluntarily.
+
+NiMO will focus on three fundamental guarantees:
+
+Humanity
+
+Participants should represent real people rather than automated systems.
+
+Trust
+
+Both requesters and workers should be protected by verification, reputation and dispute-resolution mechanisms.
+
+Fair exchange
+
+Requesters should pay for successfully delivered participation, while workers should receive transparent compensation for successfully completed missions.
+
+---
+
+5. The Problem
+
+Digital attention has significant economic value.
+
+Creators need audiences.
+
+Businesses need feedback.
+
+Advertisers need people to evaluate content.
+
+Researchers need participants.
+
+Developers need testers.
+
+Communities need engagement.
+
+However, existing solutions frequently suffer from one or more problems:
+
+- artificial or automated participation;
+- unverifiable users;
+- low-quality interactions;
+- opaque pricing;
+- unreliable fulfillment;
+- limited worker accountability;
+- limited requester accountability;
+- difficulty reaching specific types of people.
+
+NiMO approaches the problem differently.
+
+Instead of selling an abstract result, NiMO coordinates individual human participation.
+
+---
+
+6. The Fundamental Unit: The Mission
+
+The core economic unit of NiMO is the Mission.
+
+A Mission represents a request for a specific number of eligible people to perform a defined action under defined conditions.
+
+Example:
+
+«Request 50 verified people from a selected region to view a specific piece of content for a defined minimum duration.»
+
+A mission contains a number of individual participation slots.
+
+A mission requesting 50 participants therefore represents up to 50 independently completed pieces of work.
+
+This distinction is fundamental.
+
+NiMO does not promise that all available slots will necessarily be completed.
+
+Instead:
+
+«The requester pays only for successfully completed and validated participation.»
+
+Market demand, compensation, eligibility requirements and worker availability determine how quickly — or whether — every slot is filled.
+
+---
+
+7. Marketplace Participants
+
+NiMO initially contains two principal participant roles.
+
+7.1 Requester
+
+A Requester creates and funds missions.
+
+Depending on the mission type, they may configure parameters such as:
+
+- platform;
+- interaction type;
+- number of participants;
+- geographic region;
+- participant profile;
+- specialization or niche;
+- target content;
+- compensation.
+
+NiMO provides a recommended compensation based on the characteristics of the mission.
+
+The requester may increase or decrease the offer within permitted limits.
+
+Higher compensation may increase the attractiveness and expected completion speed of the mission.
+
+---
+
+7.2 Worker
+
+A Worker is a verified NiMO user eligible to receive missions.
+
+Workers:
+
+- receive compatible mission opportunities;
+- review requirements and compensation;
+- independently decide whether to participate;
+- complete accepted missions;
+- provide required proof;
+- accumulate earnings;
+- withdraw available earnings once applicable requirements are met.
+
+Participation is voluntary.
+
+Receiving a mission opportunity never creates an obligation to accept it.
+
+---
+
+8. Marketplace Dynamics
+
+NiMO operates as a two-sided marketplace.
+
+Requesters generate demand for human participation.
+
+Workers provide available human attention and participation.
+
+NiMO coordinates both sides.
+
+The platform does not simply distribute missions randomly.
+
+Eligible workers are selected according to mission requirements and may eventually be prioritized according to factors including:
+
+- eligibility;
+- reliability;
+- successful completion history;
+- activity;
+- efficiency;
+- experience;
+- specialization;
+- fair distribution of opportunities.
+
+The objective is to balance:
+
+quality + speed + fairness.
+
+---
+
+9. Pricing Philosophy
+
+Mission pricing should reflect the effort and scarcity associated with completing the requested work.
+
+Potential pricing factors include:
+
+- mission type;
+- required interaction;
+- expected completion time;
+- platform;
+- participant requirements;
+- geographic targeting;
+- niche targeting;
+- number of participants;
+- marketplace supply and demand.
+
+NiMO may calculate three reference levels:
+
+Minimum
+
+The lowest acceptable compensation permitted by the marketplace.
+
+Recommended
+
+The compensation NiMO estimates provides a reasonable balance between cost and expected fulfillment.
+
+Competitive
+
+A higher offer intended to increase worker interest and potentially accelerate completion.
+
+The requester ultimately controls their offer within the boundaries established by the marketplace.
+
+---
+
+10. Trust as Infrastructure
+
+Trust is a core product capability, not an auxiliary feature.
+
+NiMO must establish trust in three directions:
+
+Worker → NiMO
+
+Workers need confidence that valid work will be compensated.
+
+Requester → NiMO
+
+Requesters need confidence that they are paying for legitimate participation.
+
+Worker ↔ Requester
+
+Both parties need mechanisms protecting them from abusive or dishonest behavior.
+
+For this reason, NiMO will progressively develop systems for:
+
+- identity verification;
+- mission verification;
+- reputation;
+- fraud detection;
+- disputes;
+- auditing;
+- payment protection.
+
+---
+
+11. Verification Philosophy
+
+Verification should be proportional to the mission.
+
+Different missions may require different proof mechanisms.
+
+Potential mechanisms include:
+
+- completion timers;
+- controlled link opening;
+- screenshots;
+- metadata;
+- publicly available platform information;
+- automated verification;
+- computer vision;
+- anomaly detection;
+- human review.
+
+Future verification methods may be introduced without changing the fundamental Mission model.
+
+The objective is not to create perfect proof in every possible situation.
+
+The objective is to make fraudulent participation progressively more difficult and economically unattractive while keeping legitimate participation simple.
+
+---
+
+12. Reputation
+
+Both sides of the marketplace require reputation.
+
+Workers should develop a history reflecting characteristics such as:
+
+- reliability;
+- successful completion;
+- verification success;
+- activity;
+- efficiency;
+- experience;
+- dispute history.
+
+Requesters should also develop reputation based on their behavior within the marketplace.
+
+Reputation should influence privileges and marketplace behavior without creating a system where established participants permanently monopolize opportunities.
+
+NiMO should reward good history while preserving reasonable access for legitimate new participants.
+
+---
+
+13. Disputes
+
+Disputes are expected behavior in a marketplace involving independently completed work.
+
+They are not treated automatically as evidence of misconduct.
+
+When a dispute occurs, NiMO should:
+
+1. preserve relevant evidence;
+2. reevaluate mission requirements;
+3. reevaluate submitted proof;
+4. determine whether requirements were satisfied;
+5. resolve the economic outcome;
+6. record the result.
+
+Repeated unsuccessful disputes, fraudulent claims or abusive behavior may negatively affect reputation and marketplace privileges.
+
+Individual disputes should not generate disproportionate punishment without sufficient evidence of problematic behavior.
+
+---
+
+14. Money
+
+NiMO will not require a proprietary cryptocurrency.
+
+The marketplace should eventually support both:
+
+Fiat payments
+
+and
+
+Cryptocurrency payments.
+
+Internally, the platform should abstract payment methods through an accounting/wallet system.
+
+Conceptually, funds may exist as:
+
+- available balance;
+- reserved balance;
+- pending earnings;
+- available earnings;
+- withdrawn funds.
+
+A requester must have sufficient available funds before activating a mission.
+
+Required funds are reserved while the mission remains active.
+
+Funds corresponding to successfully completed work are transferred according to marketplace rules.
+
+Unused mission funds remain attributable to the requester.
+
+Workers accumulate earnings and may request withdrawal once applicable minimums and security requirements are satisfied.
+
+---
+
+15. The Mission Engine
+
+The architectural heart of NiMO is the Mission Engine.
+
+Its responsibility is to manage the lifecycle of work within the marketplace.
+
+Conceptually:
+
+Create Mission
+→ Validate
+→ Price
+→ Fund
+→ Publish
+→ Match
+→ Accept
+→ Complete
+→ Verify
+→ Reward
+→ Close
+
+Other systems will progressively surround this engine:
+
+- Assignment Engine;
+- Verification Engine;
+- Wallet Engine;
+- Reputation Engine;
+- Notification Engine;
+- Intelligence Engine.
+
+These systems should remain modular enough to evolve independently.
+
+---
+
+16. MVP Philosophy
+
+The first version of NiMO should prove the marketplace, not the entire vision.
+
+The MVP must answer several fundamental questions:
+
+Will requesters pay for verified human attention?
+
+Will workers complete missions for the available compensation?
+
+Can NiMO coordinate both sides reliably?
+
+Can completed participation be verified economically enough to sustain the marketplace?
+
+Features that do not materially help answer these questions should normally be postponed.
+
+---
+
+17. Initial Product Scope
+
+The initial product should intentionally support a narrow set of mission types.
+
+A likely starting point is content-viewing missions.
+
+Example:
+
+«“50 verified users view this content for at least X seconds.”»
+
+The architecture may support additional mission types later, but they do not need to exist in the first release.
+
+Potential future mission categories include:
+
+- content interaction;
+- surveys;
+- advertisement evaluation;
+- website visits;
+- usability testing;
+- product feedback;
+- application testing;
+- research participation;
+- other legitimate digital microtasks.
+
+Each future category must be evaluated independently for feasibility, verification, platform rules, legal considerations and marketplace value.
+
+---
+
+18. What NiMO Is Not
+
+NiMO should not define itself as:
+
+- a bot network;
+- an automated engagement farm;
+- a guaranteed social-media growth service;
+- a cryptocurrency project;
+- a system for manufacturing fake identities;
+- a mechanism for guaranteeing algorithmic outcomes.
+
+NiMO coordinates voluntary participation by real people.
+
+The distinction between requesting human participation and guaranteeing external-platform outcomes must remain explicit.
+
+---
+
+19. Human Attention in the AI Era
+
+Artificial intelligence is expected to make automated digital activity increasingly inexpensive and abundant.
+
+This creates an interesting economic inversion.
+
+Machine-generated interaction becomes cheaper.
+
+Provably human participation may become more valuable.
+
+NiMO is built around that possibility.
+
+The platform therefore does not view AI as an enemy.
+
+AI can eventually help NiMO:
+
+- detect fraud;
+- analyze evidence;
+- recommend prices;
+- improve matching;
+- identify suspicious behavior;
+- estimate completion times;
+- support dispute resolution.
+
+But AI supports the marketplace.
+
+It does not replace the human participation being exchanged.
+
+---
+
+20. Design Philosophy
+
+The complexity of NiMO should remain largely invisible to users.
+
+For Requesters, creating a mission should feel simple:
+
+Select → Configure → Price → Fund → Launch.
+
+For Workers, participating should feel equally simple:
+
+Discover → Accept → Complete → Verify → Earn.
+
+Complexity belongs inside the platform.
+
+Not inside the user's experience.
+
+---
+
+21. Architecture Principles
+
+NiMO will be developed according to several long-term principles.
+
+Modular
+
+Major systems should evolve independently whenever reasonably possible.
+
+Observable
+
+Important actions and state changes should be traceable.
+
+Auditable
+
+NiMO should be able to reconstruct the relevant history of missions, payments, verification and disputes.
+
+Secure
+
+Financial and identity-related components require explicit security boundaries.
+
+Scalable
+
+The MVP may be small, but architectural decisions should avoid unnecessarily preventing future growth.
+
+Replaceable
+
+External providers for payments, identity verification, notifications or other infrastructure should not unnecessarily become inseparable from the core business logic.
+
+Documented
+
+Important product and technical decisions become official when incorporated into the project's documentation.
+
+---
+
+22. Product Development Principles
+
+NiMO follows a progressive-development philosophy.
+
+Build the smallest system capable of validating the next important assumption.
+
+This means:
+
+- complexity is designed where necessary;
+- functionality is introduced progressively;
+- premature features are avoided;
+- important decisions are documented;
+- completed modules are stabilized before unnecessary expansion.
+
+NiMO should avoid both extremes:
+
+Underengineering, which creates a disposable MVP that cannot evolve.
+
+and
+
+Overengineering, which creates infrastructure for users and problems that do not yet exist.
+
+The objective is deliberate scalability.
+
+---
+
+23. Known Assumptions
+
+The following ideas are currently hypotheses rather than established facts:
+
+1. Requesters are willing to pay meaningful amounts for verified human attention.
+2. Workers will find digital micro-missions economically attractive.
+3. Human verification can be performed at an economically sustainable cost.
+4. Mission pricing can balance requester affordability and worker motivation.
+5. A sufficient marketplace can be created without guaranteeing full fulfillment.
+6. Reputation materially improves marketplace quality.
+7. Users perceive verified human participation as meaningfully different from conventional engagement services.
+
+These assumptions must eventually be tested with real users and real transactions.
+
+NiMO should not treat them as proven simply because they are central to the business thesis.
+
+---
+
+24. Open Strategic Questions
+
+Several questions intentionally remain unresolved:
+
+- What will the initial geographic market be?
+- Which external platform should the MVP support first?
+- What should the first mission type be?
+- What verification standard is sufficient for the MVP?
+- What percentage or fee structure should NiMO charge?
+- What minimum worker withdrawal should apply?
+- Which fiat payment provider should be integrated first?
+- Which cryptocurrencies should initially be supported?
+- What level of identity verification is appropriate at launch?
+- What legal and platform-policy constraints affect individual mission categories?
+
+These decisions will be made when required rather than prematurely.
+
+---
+
+25. Long-Term Direction
+
+NiMO may begin with social-content missions.
+
+It should not be conceptually constrained by them.
+
+The underlying marketplace can eventually coordinate many forms of human digital participation.
+
+The long-term opportunity is therefore larger:
+
+«Build infrastructure through which verified human participation can be requested, matched, measured and compensated.»
+
+Social-media attention can be the entry point.
+
+It does not need to be the destination.
+
+---
+
+26. North Star
+
+When uncertain about a future product decision, NiMO should return to one question:
+
+«Does this help people exchange genuine human participation more safely, fairly or efficiently?»
+
+If the answer is no, the feature probably does not belong in the core product.
+
+---
+
+27. NiMO in One Sentence
+
+«NiMO is a marketplace where people can request, provide and compensate verified human participation in the digital world.»
+
+---
+
+28. Closing Principle
+
+NiMO should remain technologically ambitious without becoming unnecessarily complicated.
+
+The product presented to users should be simple.
+
+The infrastructure behind it should be trustworthy.
+
+The marketplace should be fair.
+
+And regardless of how much automation surrounds the digital world, the fundamental unit NiMO exists to protect and exchange remains deliberately simple:
+
+a real person's time, attention and participation.

@@ -1,0 +1,508 @@
+# NiMO — Decision Log
+
+This document records significant product and architectural decisions made during the development of NiMO.
+
+Its purpose is to preserve not only **what** was decided, but **why**, allowing future contributors to understand the reasoning behind the current product.
+
+---
+
+## DL-001 — Rebrand from TOKi to NiMO
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Product / Brand
+
+### Context
+
+The project was originally conceived under the name TOKi. During its reformulation, a complete rebranding process was undertaken.
+
+### Decision
+
+The project is officially named **NiMO**.
+
+TOKi is considered the former identity of the project and should not be used for new product development or documentation.
+
+### Impact
+
+All new documentation, architecture, source code, branding and product references will use NiMO.
+
+---
+
+## DL-002 — Verified Human Participation as the Core Value
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Product
+
+### Context
+
+The original concept focused heavily on obtaining followers, views, comments and other social-media interactions from real users.
+
+This positioning risked reducing the product to another engagement marketplace and did not fully represent its underlying value.
+
+### Decision
+
+NiMO will position its fundamental product as **verified human participation**, rather than artificial metrics or guaranteed social-media outcomes.
+
+A requester asks real people to perform a defined digital action.
+
+### Rationale
+
+The distinction:
+
+> “50 views”
+
+versus:
+
+> “50 real people who view my content”
+
+is fundamental to NiMO's value proposition.
+
+---
+
+## DL-003 — Marketplace Model
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Product / Business
+
+### Decision
+
+NiMO will operate as a two-sided marketplace connecting:
+
+* **Requesters**, who create and fund missions.
+* **Workers**, who voluntarily accept and complete compatible missions.
+
+NiMO acts as the coordination, verification, reputation and payment layer between both sides.
+
+---
+
+## DL-004 — Mission as the Fundamental Unit
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Product / Architecture
+
+### Decision
+
+The **Mission** is the fundamental work unit of NiMO.
+
+A requester creates a mission specifying a desired number of participants.
+
+Each required participant represents an individual opportunity for work and completion.
+
+Example:
+
+A mission requesting 50 participants represents up to 50 independently fulfilled participation slots.
+
+### Impact
+
+Mission fulfillment can be partial.
+
+The architecture must track individual participation rather than treating the entire requester order as one indivisible transaction.
+
+---
+
+## DL-005 — Pay Only for Verified Work
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Business
+
+### Decision
+
+NiMO does not guarantee that every requested participation slot will necessarily be completed.
+
+Requesters pay for successfully completed and validated work.
+
+Unfulfilled capacity must not be treated as delivered work.
+
+### Principle
+
+> Payment follows verified fulfillment.
+
+---
+
+## DL-006 — Worker Participation Is Voluntary
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Marketplace
+
+### Decision
+
+Receiving access to a mission does not obligate a Worker to complete it.
+
+Eligible Workers may:
+
+1. receive a mission opportunity;
+2. evaluate its requirements and compensation;
+3. accept or reject it independently.
+
+### Rationale
+
+Mission fulfillment should emerge from the relationship between eligibility, effort and economic incentive.
+
+---
+
+## DL-007 — Flexible Mission Pricing
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Business / Marketplace
+
+### Decision
+
+NiMO will calculate pricing guidance rather than imposing one universal fixed price.
+
+The pricing model will conceptually support:
+
+* **Minimum** — lowest permitted compensation.
+* **Recommended** — expected reasonable market compensation.
+* **Competitive** — stronger compensation intended to increase attractiveness.
+
+Requesters may modify their offer within permitted limits.
+
+### Future Consideration
+
+The exact pricing algorithm remains undefined and will evolve using marketplace data.
+
+---
+
+## DL-008 — Mission Matching and Worker Priority
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Marketplace / Architecture
+
+### Decision
+
+Missions will first be filtered according to requester requirements.
+
+Among eligible Workers, distribution priority may consider:
+
+* reliability;
+* successful completion history;
+* activity;
+* efficiency;
+* experience;
+* specialization;
+* availability;
+* fair opportunity distribution.
+
+### Constraint
+
+The system should reward reliable Workers without permanently allowing established users to monopolize mission access.
+
+The exact algorithm remains subject to future design and validation.
+
+---
+
+## DL-009 — Reputation for Both Marketplace Sides
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Trust
+
+### Decision
+
+Reputation will exist for both Workers and Requesters.
+
+Worker reputation may eventually reflect reliability, successful verification, activity, efficiency, experience and disputes.
+
+Requester reputation may reflect marketplace conduct, dispute behavior, payment history and other relevant signals.
+
+### Principle
+
+Trust must be reciprocal.
+
+---
+
+## DL-010 — Progressive Verification
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Trust / Architecture
+
+### Decision
+
+NiMO will not depend on a single Proof of Work mechanism.
+
+Verification will be designed as an extensible system capable of combining different evidence mechanisms depending on the mission.
+
+Potential mechanisms include:
+
+* timers;
+* screenshots;
+* controlled links;
+* metadata;
+* externally observable metrics;
+* automated analysis;
+* human review.
+
+More sophisticated verification mechanisms may be incorporated later.
+
+---
+
+## DL-011 — Evidence-Based Dispute Resolution
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Trust
+
+### Decision
+
+Disputes trigger reevaluation rather than automatic punishment.
+
+NiMO should examine:
+
+* mission requirements;
+* available evidence;
+* verification results;
+* relevant participant history.
+
+Economic consequences and reputation changes should follow the resolution.
+
+### Constraint
+
+A single lost dispute should not necessarily cause disproportionate punishment.
+
+Repeated problematic behavior should carry progressively greater consequences.
+
+---
+
+## DL-012 — No Proprietary Token
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Business / Payments
+
+### Context
+
+Earlier versions of the project considered a native token.
+
+### Decision
+
+NiMO will **not require or issue a proprietary token as part of the current product model**.
+
+### Rationale
+
+Removing the token reduces:
+
+* onboarding friction;
+* technical complexity;
+* economic complexity;
+* regulatory exposure;
+* dependency on token liquidity.
+
+---
+
+## DL-013 — Fiat and Cryptocurrency Payments
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Payments
+
+### Decision
+
+NiMO is designed to support both fiat and cryptocurrency payment methods.
+
+The core marketplace should not depend directly on a specific payment rail.
+
+### Architectural Principle
+
+External payment methods should ultimately be abstracted from NiMO's internal accounting system.
+
+Specific providers and currencies remain undecided.
+
+---
+
+## DL-014 — Internal Balance Model
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Architecture / Payments
+
+### Decision
+
+NiMO will distinguish between different economic states rather than representing all money as a single balance.
+
+Conceptually these include:
+
+* available requester funds;
+* reserved mission funds;
+* pending Worker earnings;
+* available Worker earnings;
+* withdrawn funds.
+
+The detailed accounting model will be specified during Wallet Engine design.
+
+---
+
+## DL-015 — Mission Engine as the Architectural Core
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Architecture
+
+### Decision
+
+The **Mission Engine** will be the central domain component of NiMO.
+
+Other systems will progressively support it, including:
+
+* Assignment Engine;
+* Verification Engine;
+* Wallet Engine;
+* Reputation Engine;
+* Notification Engine;
+* Intelligence Engine.
+
+### Principle
+
+The Mission Engine manages work.
+
+Supporting engines manage specialized responsibilities around that work.
+
+---
+
+## DL-016 — Modular Architecture
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Architecture
+
+### Decision
+
+NiMO will use a modular architecture.
+
+Major systems should be capable of evolving independently whenever reasonably possible.
+
+### Objective
+
+Future improvements — such as advanced verification, different payment providers or improved matching algorithms — should not require unnecessary reconstruction of the entire platform.
+
+---
+
+## DL-017 — Important State Changes Must Be Traceable
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Architecture
+
+### Decision
+
+Important actions and state transitions must produce sufficient historical information to reconstruct relevant marketplace activity.
+
+Examples include:
+
+* mission creation;
+* funding;
+* publication;
+* assignment;
+* acceptance;
+* completion;
+* verification;
+* reward release;
+* disputes;
+* closure.
+
+### Note
+
+This decision requires traceability but does **not yet mandate a specific event-sourcing technology or architecture**.
+
+That technical decision will be evaluated separately.
+
+---
+
+## DL-018 — MVP Must Validate the Marketplace
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Product
+
+### Decision
+
+The objective of the MVP is not to implement the complete NiMO vision.
+
+It exists primarily to test whether:
+
+1. Requesters will pay for verified human participation.
+2. Workers will complete missions for the available compensation.
+3. NiMO can coordinate both groups reliably.
+4. Verification can operate at an economically sustainable cost.
+
+Features that do not materially help validate these assumptions should normally be postponed.
+
+---
+
+## DL-019 — Narrow Initial Mission Scope
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Product
+
+### Decision
+
+NiMO will begin with a deliberately narrow mission catalogue.
+
+Content-viewing missions are currently the leading candidate for the first implementation.
+
+### Important
+
+The exact first social platform, verification requirements and final MVP mission definition remain **open decisions**.
+
+The architecture should nevertheless permit additional mission types later.
+
+---
+
+## DL-020 — GitHub as the Official Project Record
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Governance
+
+### Decision
+
+The NiMO GitHub repository is the authoritative record for:
+
+* product documentation;
+* architectural documentation;
+* decisions;
+* development progress;
+* technical specifications;
+* source code.
+
+Conversations and brainstorming become official project knowledge only after relevant conclusions are incorporated into the repository.
+
+The Founder Dashboard remains outside the repository and is maintained in Notion.
+
+---
+
+## DL-021 — Documentation-Driven, Incremental Development
+
+**Status:** Accepted
+**Date:** August 2026
+**Type:** Governance / Development
+
+### Decision
+
+NiMO will be developed through clear, consecutive objectives.
+
+Complexity should be preserved where necessary but encapsulated so that development remains understandable and actionable.
+
+The preferred development cycle is:
+
+**Analyze → Design → Validate → Document → Implement → Test → Approve → Stabilize**
+
+### Principle
+
+> One completed module is more valuable than many partially developed modules.
+
+---
+
+# Current Decision Status
+
+**Accepted:** DL-001 → DL-021
+
+Future decisions will continue sequentially from **DL-022**.

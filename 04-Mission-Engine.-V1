@@ -1,0 +1,1343 @@
+# NiMO — Mission Engine Specification
+
+**Version:** 1.0
+**Status:** approved
+**Module:** Mission Engine
+**Phase:** Architecture
+
+---
+
+# 1. Purpose
+
+The Mission Engine is the core domain component of NiMO.
+
+Its responsibility is to manage the complete lifecycle of a Mission, from its initial creation until its final closure.
+
+The Mission Engine determines:
+
+* what a Mission is;
+* how it is configured;
+* whether it is valid;
+* how many participation opportunities exist;
+* when it may become active;
+* when Workers may participate;
+* how individual participation progresses;
+* when fulfillment is considered valid;
+* when a Mission ends;
+* which important state changes must be recorded.
+
+The Mission Engine does **not** independently perform payments, Worker selection, evidence verification or reputation calculation.
+
+Those responsibilities belong to specialized NiMO systems.
+
+---
+
+# 2. Core Principle
+
+A Mission represents a request for a defined amount of verified human participation.
+
+Example:
+
+> A Requester wants 50 eligible people to view a piece of content.
+
+This creates:
+
+**1 Mission**
+
+containing:
+
+**50 Participation Slots**
+
+Each slot represents one independently fulfillable unit of requested participation.
+
+Therefore:
+
+> Mission fulfillment is the aggregation of independently verified Participation Slots.
+
+---
+
+# 3. Core Entities
+
+## 3.1 Mission
+
+A Mission represents the complete request created by a Requester.
+
+Conceptually, a Mission contains:
+
+* unique identifier;
+* Requester identifier;
+* mission type;
+* target platform;
+* target resource;
+* requested participant count;
+* eligibility requirements;
+* participation requirements;
+* compensation per successful slot;
+* pricing information;
+* funding requirement;
+* creation time;
+* activation time;
+* expiration conditions;
+* current status;
+* fulfillment statistics.
+
+Not every field must exist in the MVP interface.
+
+The domain model must nevertheless support the information necessary to manage the Mission correctly.
+
+---
+
+## 3.2 Participation Slot
+
+A Participation Slot represents one individual opportunity to satisfy part of a Mission.
+
+Example:
+
+```text
+Mission
+Requested participants: 50
+
+Slot 001
+Slot 002
+Slot 003
+...
+Slot 050
+```
+
+Each Slot may progress independently.
+
+This allows a Mission to be:
+
+* partially fulfilled;
+* progressively completed;
+* partially expired;
+* partially disputed;
+* economically settled per successful participation.
+
+---
+
+## 3.3 Participation
+
+A Participation represents a Worker's relationship with a specific Participation Slot.
+
+It records the lifecycle beginning when a Worker accepts an opportunity.
+
+Conceptually:
+
+```text
+Slot available
+
+↓
+
+Worker accepts
+
+↓
+
+Participation created
+
+↓
+
+Work begins
+
+↓
+
+Evidence submitted
+
+↓
+
+Verification
+
+↓
+
+Approved / Rejected
+```
+
+Separating the Slot from the Participation is important.
+
+The Slot represents **demand**.
+
+The Participation represents **an attempt to satisfy that demand**.
+
+If an attempt fails or expires, the Slot may potentially become available again.
+
+---
+
+# 4. Mission Configuration
+
+A Requester may configure a Mission using supported parameters.
+
+Potential parameters include:
+
+## Platform
+
+The external destination associated with the Mission.
+
+Examples may eventually include supported social networks, websites, applications or other digital environments.
+
+---
+
+## Mission Type
+
+Defines the action expected from the Worker.
+
+For the initial MVP, NiMO should support only a deliberately limited set.
+
+The first candidate remains:
+
+**Content View**
+
+---
+
+## Participant Quantity
+
+Number of successful individual participations requested.
+
+Example:
+
+```text
+10
+50
+100
+500
+```
+
+Platform-defined minimums and maximums may apply.
+
+---
+
+## Geographic Targeting
+
+The Requester may restrict eligibility according to supported geographic criteria.
+
+Examples:
+
+* country;
+* region;
+* unrestricted.
+
+More granular targeting may be introduced later.
+
+---
+
+## Participant Profile
+
+Where legally and operationally appropriate, supported missions may include permitted participant characteristics.
+
+The exact targeting options remain subject to product, legal and marketplace evaluation.
+
+---
+
+## Niche Targeting
+
+Future versions may allow Requesters to request Workers associated with specific interests or profile categories.
+
+Examples:
+
+* gaming;
+* technology;
+* sports;
+* finance;
+* fashion.
+
+This capability is **not required for the initial MVP**.
+
+---
+
+## Compensation
+
+The Requester chooses compensation per successfully verified participation within NiMO's permitted pricing boundaries.
+
+NiMO may display:
+
+* minimum compensation;
+* recommended compensation;
+* competitive compensation.
+
+---
+
+## Target Resource
+
+The Requester provides the destination associated with the Mission.
+
+For a content mission this may be a supported content URL.
+
+NiMO must validate that the resource is structurally compatible with the selected Mission Type and Platform before activation.
+
+---
+
+# 5. Mission Creation Flow
+
+The conceptual creation process is:
+
+```text
+Create Draft
+
+↓
+
+Select Mission Type
+
+↓
+
+Select Platform
+
+↓
+
+Configure Participants
+
+↓
+
+Configure Eligibility
+
+↓
+
+Provide Target Resource
+
+↓
+
+Calculate Pricing Guidance
+
+↓
+
+Select Compensation
+
+↓
+
+Validate Mission
+
+↓
+
+Calculate Required Funds
+
+↓
+
+Requester Confirms
+
+↓
+
+Reserve Funds
+
+↓
+
+Activate Mission
+```
+
+The interface may present these steps differently.
+
+The Mission Engine cares about the resulting valid state, not the visual sequence used by the application.
+
+---
+
+# 6. Pricing Handoff
+
+The Mission Engine does not determine market pricing itself.
+
+It requests pricing information from the appropriate pricing capability.
+
+Conceptually:
+
+```text
+Mission Configuration
+        ↓
+Pricing Evaluation
+        ↓
+Minimum
+Recommended
+Competitive
+        ↓
+Requester Offer
+```
+
+The Mission Engine must validate:
+
+```text
+Requester Offer >= Minimum Allowed Offer
+```
+
+The detailed pricing algorithm remains outside Mission Engine v1.0.
+
+---
+
+# 7. Funding Requirement
+
+A Mission cannot become Active without sufficient reserved funds.
+
+Conceptually:
+
+```text
+Required Mission Funds
+=
+Maximum payable participation
++
+Applicable platform charges
+```
+
+The exact fee model remains undecided.
+
+Before activation:
+
+1. Mission configuration is validated.
+2. Required funding is calculated.
+3. Wallet Engine is asked to reserve the required amount.
+4. Reservation succeeds or fails.
+
+If reservation fails:
+
+```text
+Mission → Awaiting Funding
+```
+
+If reservation succeeds:
+
+```text
+Mission → Ready for Activation
+```
+
+The Mission Engine does not directly move money.
+
+It coordinates with the Wallet Engine.
+
+---
+
+# 8. Mission States
+
+Mission v1.0 defines the following conceptual states.
+
+## DRAFT
+
+Mission exists but may still be edited.
+
+No Worker can see it.
+
+No funds are required to remain reserved.
+
+---
+
+## AWAITING_FUNDING
+
+Configuration is valid, but sufficient funds have not yet been successfully reserved.
+
+Mission cannot receive Workers.
+
+---
+
+## READY
+
+Mission is valid and sufficiently funded.
+
+It is ready for activation.
+
+This state may be brief or automatic.
+
+---
+
+## ACTIVE
+
+Mission may receive eligible Worker participation.
+
+Available Slots may be offered by the Assignment Engine.
+
+---
+
+## PAUSED
+
+Mission temporarily stops accepting new Participation.
+
+Existing in-progress Participation may continue according to applicable rules.
+
+Potential reasons include:
+
+* Requester action;
+* administrative action;
+* security review;
+* external-platform problem;
+* insufficient valid funding after an exceptional event.
+
+---
+
+## COMPLETING
+
+No additional participation is currently required, but existing Participations or verification processes remain unresolved.
+
+Example:
+
+```text
+50 requested
+
+47 verified
+
+3 awaiting verification
+```
+
+No new Worker should receive an additional Slot unless one of those pending Participations fails and capacity becomes available.
+
+---
+
+## COMPLETED
+
+The Mission obtained the requested number of successfully verified participations and all relevant settlement processes have been initiated or completed according to system rules.
+
+---
+
+## EXPIRED
+
+The Mission reached its applicable expiration condition without full fulfillment.
+
+Successful completed work remains valid and payable.
+
+Unused reserved funds become eligible for release according to Wallet Engine rules.
+
+---
+
+## CANCELLED
+
+The Mission was intentionally terminated before normal completion.
+
+Cancellation rules depend on existing Participation.
+
+Successfully completed work cannot simply be erased by cancellation.
+
+---
+
+## SUSPENDED
+
+NiMO has administratively prevented the Mission from continuing.
+
+Possible causes include:
+
+* suspected fraud;
+* prohibited content;
+* security investigation;
+* policy violation;
+* legal requirement.
+
+SUSPENDED differs from PAUSED because it represents platform intervention rather than ordinary lifecycle control.
+
+---
+
+# 9. Mission State Transitions
+
+Normal flow:
+
+```text
+DRAFT
+  ↓
+AWAITING_FUNDING
+  ↓
+READY
+  ↓
+ACTIVE
+  ↓
+COMPLETING
+  ↓
+COMPLETED
+```
+
+Alternative flows may include:
+
+```text
+ACTIVE → PAUSED → ACTIVE
+
+ACTIVE → EXPIRED
+
+ACTIVE → CANCELLED
+
+ACTIVE → SUSPENDED
+```
+
+Some exceptional states may return to normal operation after resolution.
+
+Every permitted transition must eventually be enforced by explicit business rules.
+
+---
+
+# 10. Participation Slot States
+
+A Slot may exist in the following conceptual states:
+
+## AVAILABLE
+
+No Worker currently owns the opportunity.
+
+---
+
+## RESERVED
+
+The Assignment Engine has temporarily reserved the opportunity for a Worker or assignment process.
+
+Reservation must expire if not accepted within an allowed period.
+
+---
+
+## ACCEPTED
+
+A Worker has accepted the opportunity.
+
+---
+
+## IN_PROGRESS
+
+The Worker has begun the required activity where the Mission Type distinguishes acceptance from execution.
+
+---
+
+## SUBMITTED
+
+The Worker claims completion and required evidence has been submitted.
+
+---
+
+## VERIFYING
+
+Verification Engine is evaluating the Participation.
+
+---
+
+## VERIFIED
+
+Participation successfully satisfied Mission requirements.
+
+The Slot counts toward Mission fulfillment.
+
+---
+
+## REJECTED
+
+The attempt failed verification.
+
+Unless another rule prevents it, the underlying demand may become available for another Worker.
+
+---
+
+## DISPUTED
+
+A verification or fulfillment result is under formal review.
+
+---
+
+# 11. Slot Recycling
+
+A critical Mission Engine rule is:
+
+> A failed attempt does not necessarily destroy the underlying demand.
+
+Example:
+
+```text
+Mission requires 50 verified participants.
+
+Worker A accepts Slot 17.
+
+Worker A fails to complete it.
+
+Slot 17 can return to AVAILABLE.
+```
+
+The Mission therefore tracks **successful fulfillment**, not merely attempts.
+
+This prevents abandoned or invalid Participation from consuming Requester demand.
+
+---
+
+# 12. Worker Acceptance
+
+When a Worker accepts an offered Slot, NiMO must verify at minimum that:
+
+* Mission remains ACTIVE;
+* Slot remains available for acceptance;
+* Worker remains eligible;
+* Worker has not violated applicable duplicate-participation rules;
+* Mission still requires additional successful participation.
+
+Acceptance must be atomic from the business perspective.
+
+Two Workers must never successfully claim the same participation opportunity simultaneously.
+
+---
+
+# 13. Duplicate Participation
+
+By default, one Worker should not satisfy multiple Slots belonging to the same Mission unless a future Mission Type explicitly allows repeated participation.
+
+For ordinary content missions:
+
+```text
+1 Worker
++
+1 Mission
+=
+Maximum 1 successful Participation
+```
+
+This protects the meaning of:
+
+> “50 people”
+
+rather than:
+
+> “50 actions performed by an unknown number of people.”
+
+---
+
+# 14. Participation Timeout
+
+Accepted work cannot remain indefinitely unresolved.
+
+Mission Types may define:
+
+* acceptance timeout;
+* execution timeout;
+* evidence submission timeout.
+
+If a Worker exceeds the applicable limit:
+
+```text
+Participation → Expired/Failed
+```
+
+and, where appropriate:
+
+```text
+Slot → AVAILABLE
+```
+
+Timeout behavior should also be available as a reputation signal for future systems.
+
+---
+
+# 15. Completion Submission
+
+When the Worker claims completion:
+
+1. required evidence is collected;
+2. Participation becomes SUBMITTED;
+3. Mission Engine hands verification responsibility to Verification Engine;
+4. Participation enters VERIFYING.
+
+Mission Engine does not decide whether screenshots, timers or other evidence are valid.
+
+It only requires an authoritative verification result.
+
+---
+
+# 16. Verification Result
+
+Verification Engine eventually returns a result.
+
+Conceptually:
+
+```text
+PASS
+FAIL
+REVIEW_REQUIRED
+```
+
+### PASS
+
+Participation becomes VERIFIED.
+
+Mission fulfillment increases by one.
+
+Reward becomes eligible for settlement.
+
+---
+
+### FAIL
+
+Participation becomes REJECTED.
+
+The Worker is not automatically entitled to the reward.
+
+The underlying Slot may return to AVAILABLE.
+
+---
+
+### REVIEW_REQUIRED
+
+Participation may enter DISPUTED or another review state according to future Verification and Dispute Engine rules.
+
+---
+
+# 17. Fulfillment
+
+Mission progress is determined by verified participation.
+
+Example:
+
+```text
+Requested: 50
+
+Verified: 32
+
+Pending verification: 4
+
+In progress: 3
+
+Available: 11
+```
+
+Displayed progress:
+
+```text
+32 / 50 verified
+64% fulfilled
+```
+
+Pending work must not be represented as successfully fulfilled.
+
+---
+
+# 18. Preventing Over-Fulfillment
+
+NiMO should avoid paying for more successful participations than the Requester authorized.
+
+As a Mission approaches completion, the engine must consider:
+
+```text
+Verified
++
+Verification Pending
++
+Valid Active Participation
+```
+
+before issuing additional opportunities.
+
+This prevents a scenario where a Mission requesting 50 people accidentally generates 70 payable successful Participations because too many Workers were simultaneously assigned near completion.
+
+The exact concurrency strategy will be defined during technical implementation.
+
+---
+
+# 19. Mission Completion
+
+A Mission becomes eligible for COMPLETED when:
+
+```text
+Verified Participation
+=
+Requested Participation
+```
+
+and no unresolved condition prevents closure.
+
+The Mission Engine then:
+
+1. stops new assignment;
+2. confirms final fulfillment;
+3. coordinates remaining settlement;
+4. releases unnecessary reserved funds if any;
+5. records completion.
+
+---
+
+# 20. Mission Expiration
+
+Missions should not remain open forever by default.
+
+A Mission may eventually support:
+
+* explicit expiration time;
+* maximum active duration;
+* Requester-selected duration;
+* platform-defined expiration.
+
+When expiration occurs:
+
+* no new Participation is accepted;
+* valid completed work remains payable;
+* unresolved submitted work may finish verification;
+* unused funds become releasable after obligations are resolved.
+
+A Mission may therefore enter COMPLETING before final EXPIRED settlement where necessary.
+
+---
+
+# 21. Cancellation
+
+A Requester may request Mission cancellation where permitted.
+
+Cancellation must not invalidate legitimate work already performed.
+
+Conceptually:
+
+### No active Participation
+
+Cancellation can occur immediately.
+
+### Active Participation exists
+
+NiMO may stop new assignments while allowing already accepted work to reach an appropriate resolution.
+
+### Verified Participation exists
+
+Corresponding Worker compensation remains owed.
+
+Requester convenience never overrides legitimately earned Worker compensation.
+
+---
+
+# 22. Suspension
+
+NiMO must retain the ability to suspend a Mission.
+
+Suspension may occur when:
+
+* fraud is suspected;
+* content violates NiMO rules;
+* the target resource changes unexpectedly;
+* payment anomalies appear;
+* legal or safety concerns arise.
+
+Suspension may temporarily prevent:
+
+* new assignments;
+* new acceptances;
+* settlement where legally or operationally necessary.
+
+Evidence and history must remain preserved.
+
+---
+
+# 23. Mission Editing
+
+Editing permissions depend on Mission state.
+
+### DRAFT
+
+Broad editing permitted.
+
+### AWAITING_FUNDING
+
+Configuration may potentially be edited, but pricing and required funds must be recalculated.
+
+### ACTIVE
+
+Changes affecting Worker expectations should generally be prohibited.
+
+For example, a Requester should not be able to reduce compensation or increase requirements after Workers have accepted the Mission.
+
+Where significant changes are necessary, cancellation and creation of a new Mission may be safer.
+
+This protects marketplace fairness.
+
+---
+
+# 24. Financial Integrity
+
+The Mission Engine follows several economic invariants.
+
+### Rule 1
+
+A Mission cannot become ACTIVE without sufficient funding authorization/reservation.
+
+### Rule 2
+
+A VERIFIED Participation can generate at most one reward.
+
+### Rule 3
+
+A rejected or abandoned Participation does not generate normal successful-completion compensation.
+
+### Rule 4
+
+Cancellation does not erase already earned obligations.
+
+### Rule 5
+
+Unused Mission funding remains attributable to the Requester.
+
+### Rule 6
+
+The Mission Engine requests financial operations but does not directly manipulate financial ledgers.
+
+---
+
+# 25. Mission Integrity
+
+Several domain invariants must always hold.
+
+### Invariant A
+
+Verified participation must never exceed authorized Mission demand.
+
+### Invariant B
+
+One Slot cannot have two simultaneously valid successful Participations.
+
+### Invariant C
+
+A Worker cannot normally count more than once toward the same Mission.
+
+### Invariant D
+
+Mission completion is based on VERIFIED work.
+
+### Invariant E
+
+Mission requirements cannot be retroactively changed against Workers.
+
+### Invariant F
+
+Every economically meaningful state change must be traceable.
+
+---
+
+# 26. Required Domain Events
+
+The Mission Engine should expose or record meaningful lifecycle events.
+
+Initial event vocabulary:
+
+```text
+MissionCreated
+MissionConfigured
+MissionValidated
+MissionFundingRequired
+MissionFunded
+MissionActivated
+MissionPaused
+MissionResumed
+MissionExpired
+MissionCancellationRequested
+MissionCancelled
+MissionSuspended
+MissionCompleted
+
+SlotCreated
+SlotReserved
+SlotReleased
+SlotAccepted
+
+ParticipationStarted
+ParticipationSubmitted
+ParticipationVerificationStarted
+ParticipationVerified
+ParticipationRejected
+ParticipationDisputed
+ParticipationTimedOut
+
+MissionFulfillmentUpdated
+```
+
+This list describes domain meaning.
+
+It does not yet mandate a particular messaging broker, event store or event-sourcing implementation.
+
+---
+
+# 27. Engine Boundaries
+
+Mission Engine owns:
+
+* Mission lifecycle;
+* Mission state;
+* Slot lifecycle;
+* Participation lifecycle coordination;
+* fulfillment calculation;
+* Mission business invariants;
+* Mission-related domain events.
+
+Mission Engine does **not** own:
+
+### Assignment Engine
+
+Who should receive a Mission.
+
+### Pricing capability
+
+What market price should be recommended.
+
+### Verification Engine
+
+Whether submitted evidence proves completion.
+
+### Wallet Engine
+
+How money is stored, reserved or transferred.
+
+### Reputation Engine
+
+How behavior changes reputation.
+
+### Notification Engine
+
+How users receive messages.
+
+### Intelligence Engine
+
+Prediction, optimization and recommendations.
+
+Clear ownership boundaries reduce future coupling.
+
+---
+
+# 28. Failure Philosophy
+
+Distributed systems fail.
+
+NiMO must assume that:
+
+* payment providers may be unavailable;
+* verification may take longer than expected;
+* Workers may disconnect;
+* Requesters may disappear;
+* external content may be deleted;
+* network requests may be repeated;
+* services may process the same event more than once.
+
+Mission operations must therefore eventually be designed to support:
+
+* safe retries;
+* idempotency;
+* explicit state transitions;
+* recoverable failures;
+* historical traceability.
+
+The implementation details belong to technical architecture.
+
+The requirement belongs to the Mission Engine.
+
+---
+
+# 29. MVP Implementation Boundary
+
+Mission Engine v1.0 defines a broader domain than the first application must expose.
+
+The MVP does **not** need to implement every possible configuration.
+
+A minimal initial Mission could contain:
+
+```text
+Requester
+
+Platform
+
+Mission Type: Content View
+
+Target URL
+
+Requested Participants
+
+Region
+
+Compensation
+
+Minimum View Duration
+
+Expiration
+```
+
+More advanced options remain architectural capabilities rather than mandatory MVP features.
+
+---
+
+# 30. Example Mission
+
+```text
+Mission ID:
+MSN-8F42A
+
+Requester:
+USR-1028
+
+Type:
+CONTENT_VIEW
+
+Platform:
+Supported Platform A
+
+Target:
+https://...
+
+Requested Participants:
+50
+
+Region:
+Colombia
+
+Minimum Duration:
+30 seconds
+
+Reward:
+$0.05 per verified participant
+
+Status:
+ACTIVE
+```
+
+Current fulfillment:
+
+```text
+Verified             21
+Verifying             4
+In Progress            6
+Available             19
+-------------------------
+Requested             50
+```
+
+NiMO may therefore display:
+
+```text
+21 / 50 verified
+42% fulfilled
+```
+
+The Requester has only received 21 confirmed units of participation at this moment.
+
+---
+
+# 31. Example Successful Slot
+
+```text
+Slot 021
+
+Mission
+MSN-8F42A
+
+Worker
+USR-8812
+
+Accepted
+14:03:12
+
+Started
+14:03:19
+
+Submitted
+14:04:01
+
+Verification
+PASS
+
+Final State
+VERIFIED
+
+Reward
+Eligible
+```
+
+Mission fulfillment increases:
+
+```text
+20 → 21
+```
+
+Wallet Engine receives the appropriate settlement instruction.
+
+---
+
+# 32. Example Failed Attempt
+
+```text
+Slot 022
+
+Worker
+USR-3351
+
+Accepted
+14:05
+
+Timeout
+14:10
+
+Verification
+Not submitted
+
+Participation
+TIMED_OUT
+```
+
+The demand remains unsatisfied.
+
+Therefore:
+
+```text
+Slot 022
+→ AVAILABLE
+```
+
+Another eligible Worker may later satisfy it.
+
+---
+
+# 33. Success Criteria for Mission Engine v1.0
+
+The specification is successful if the system can unambiguously answer:
+
+* What is being requested?
+* How many people are required?
+* Who may participate?
+* How much is offered?
+* Is the Mission funded?
+* Can it currently receive Workers?
+* How many valid participations exist?
+* Which work remains unresolved?
+* When should another Slot be offered?
+* When is a Worker entitled to compensation?
+* When is a Mission complete?
+* What happens when work fails?
+* What happens when the Mission expires?
+* What happens when the Requester cancels?
+* Can the history be reconstructed?
+
+If these questions cannot be answered from system state and recorded history, the implementation is incomplete.
+
+---
+
+# 34. Decisions Deferred
+
+Mission Engine v1.0 intentionally does not decide:
+
+* backend technology;
+* database technology;
+* API design;
+* event broker;
+* event sourcing;
+* exact pricing formula;
+* NiMO platform fee;
+* exact Worker reward values;
+* payment provider;
+* cryptocurrency rails;
+* identity provider;
+* first external social platform;
+* screenshot-verification implementation;
+* AI verification;
+* detailed dispute workflow;
+* detailed reputation formula;
+* precise matching algorithm.
+
+These decisions belong to later modules.
+
+---
+
+# 35. Architectural Principle
+
+The Mission Engine should remain unaware of unnecessary implementation details.
+
+Its central responsibility can be summarized as:
+
+> **Maintain the integrity of requested human participation from creation through verified fulfillment.**
+
+Everything else should connect to that responsibility rather than become entangled with it.
+
+---
+
+# 36. Mission Engine v1.0 Definition
+
+NiMO considers Mission Engine v1.0 conceptually complete when:
+
+1. Mission lifecycle is defined.
+2. Participation Slots are defined.
+3. Participation attempts are defined.
+4. Funding requirements are defined.
+5. Mission and Slot states are defined.
+6. Fulfillment rules are defined.
+7. Cancellation and expiration behavior are defined.
+8. Verification handoff is defined.
+9. Payment handoff is defined.
+10. Domain invariants are defined.
+11. Important lifecycle events are defined.
+12. Responsibilities and boundaries are explicit.
+
+Implementation begins only after the specification is approved.
